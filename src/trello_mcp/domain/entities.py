@@ -25,3 +25,5 @@ class Card:
     desc: str = ""
     url: str | None = None
     closed: bool = False
+    due: str | None = None
+    due_complete: bool = False

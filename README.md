@@ -10,6 +10,11 @@ Python MCP server for Trello, built with Clean Architecture so MCP tools, use ca
 - `trello_create_card`
 - `trello_move_card`
 - `trello_add_comment`
+- `trello_update_card_name`
+- `trello_update_card_description`
+- `trello_archive_card`
+- `trello_set_card_due_date`
+- `trello_search_cards`
 
 ## Architecture
 
@@ -73,9 +78,28 @@ Use the Python executable from your virtual environment and point the client at 
 }
 ```
 
+## Feature Status
+
+```text
+v0.1
+- list boards
+- list lists
+- list cards
+- create card
+- move card
+- add comment
+
+v0.2
+- update card title
+- update card description
+- archive card
+- set due date
+- search cards
+```
+
 ## Adding Features
 
-To add a feature such as `trello_set_card_due_date`:
+To add another feature such as labels, members, checklists, or attachments:
 
 1. Add a method to `TrelloRepository`.
 2. Add a use case in `application/use_cases`.

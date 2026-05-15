@@ -46,7 +46,7 @@ class TrelloApiRepository:
         data = await self.client.get(
             f"/lists/{list_id}/cards",
             params={
-                "fields": "id,name,desc,url,idList,closed",
+                "fields": "id,name,desc,url,idList,closed,due,dueComplete",
             },
         )
         return [self._to_card(item) for item in data]
@@ -92,6 +92,75 @@ class TrelloApiRepository:
             },
         )
 
+    async def update_card_name(
+        self,
+        card_id: str,
+        name: str,
+    ) -> Card:
+        data = await self.client.put(
+            f"/cards/{card_id}",
+            params={
+                "name": name,
+            },
+        )
+        return self._to_card(data)
+
+    async def update_card_description(
+        self,
+        card_id: str,
+        desc: str,
+    ) -> Card:
+        data = await self.client.put(
+            f"/cards/{card_id}",
+            params={
+                "desc": desc,
+            },
+        )
+        return self._to_card(data)
+
+    async def archive_card(
+        self,
+        card_id: str,
+    ) -> Card:
+        data = await self.client.put(
+            f"/cards/{card_id}",
+            params={
+                "closed": "true",
+            },
+        )
+        return self._to_card(data)
+
+    async def set_card_due_date(
+        self,
+        card_id: str,
+        due: str,
+    ) -> Card:
+        data = await self.client.put(
+            f"/cards/{card_id}",
+            params={
+                "due": due,
+            },
+        )
+        return self._to_card(data)
+
+    async def search_cards(
+        self,
+        query: str,
+        board_id: str | None = None,
+        limit: int = 10,
+    ) -> list[Card]:
+        params: dict[str, Any] = {
+            "query": query,
+            "modelTypes": "cards",
+            "card_fields": "id,name,desc,url,idList,closed,due,dueComplete",
+            "cards_limit": str(limit),
+        }
+        if board_id:
+            params["idBoards"] = board_id
+
+        data = await self.client.get("/search", params=params)
+        return [self._to_card(item) for item in data.get("cards", [])]
+
     def _to_card(self, item: dict[str, Any]) -> Card:
         return Card(
             id=item["id"],
@@ -100,4 +169,6 @@ class TrelloApiRepository:
             url=item.get("url"),
             id_list=item["idList"],
             closed=item.get("closed", False),
+            due=item.get("due"),
+            due_complete=item.get("dueComplete", False),
         )

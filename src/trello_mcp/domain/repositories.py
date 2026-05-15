@@ -34,3 +34,38 @@ class TrelloRepository(Protocol):
         comment: str,
     ) -> dict[str, Any]:
         ...
+
+    async def update_card_name(
+        self,
+        card_id: str,
+        name: str,
+    ) -> Card:
+        ...
+
+    async def update_card_description(
+        self,
+        card_id: str,
+        desc: str,
+    ) -> Card:
+        ...
+
+    async def archive_card(
+        self,
+        card_id: str,
+    ) -> Card:
+        ...
+
+    async def set_card_due_date(
+        self,
+        card_id: str,
+        due: str,
+    ) -> Card:
+        ...
+
+    async def search_cards(
+        self,
+        query: str,
+        board_id: str | None = None,
+        limit: int = 10,
+    ) -> list[Card]:
+        ...
